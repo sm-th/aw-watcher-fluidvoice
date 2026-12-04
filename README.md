@@ -7,16 +7,15 @@ A macOS [ActivityWatch](https://activitywatch.net/) watcher for saved [FluidVoic
 On each Mac that runs FluidVoice and ActivityWatch, install directly from the public `main` branch. No GitHub login, SSH key, local clone, wheel, or separately installed Python is required.
 
 ```sh
-nix --extra-experimental-features 'nix-command flakes' profile add \
-  'git+https://github.com/sm-th/aw-watcher-fluidvoice.git?ref=main#aw-watcher-fluidvoice'
+nix profile add git+https://github.com/sm-th/aw-watcher-fluidvoice
 ```
 
-On older Nix versions, use `profile install` instead of `profile add`. Start ActivityWatch and run `aw-watcher-fluidvoice --once` to backfill and verify the installation.
+If flakes aren't enabled, add `--extra-experimental-features 'nix-command flakes'` after `nix`. On older Nix versions, use `profile install` instead of `profile add`. Start ActivityWatch and run `aw-watcher-fluidvoice --once` to backfill and verify the installation.
 
 ### Update
 
 ```sh
-nix --extra-experimental-features 'nix-command flakes' profile upgrade aw-watcher-fluidvoice
+nix profile upgrade aw-watcher-fluidvoice
 ```
 
 Restart the watcher after upgrading (quit and reopen ActivityWatch if it manages the watcher).
