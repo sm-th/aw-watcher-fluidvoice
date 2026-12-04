@@ -49,10 +49,12 @@ Open [Timeline → List](http://127.0.0.1:5600/#/timeline), choose a date range,
 | Lane | When it appears | Text and file identity |
 | --- | --- | --- |
 | `fluidvoice-meeting` | From meeting start to end; a closed meeting can appear before its transcript is ready | Speaker-labeled transcript, original wording if edited, and relative path to `session.json` |
-| `fluidvoice-dictation` | At the timestamp FluidVoice saved the dictation | Final text, raw transcription, target app if recorded, and relative audio path if the recording is still available |
+| `fluidvoice-dictation` | Recorded duration, ending approximately at the save time; a point event if duration is unknown | Final text, raw transcription, target app if recorded, and relative audio path if the recording is still available |
 | `fluidvoice-file` | At the timestamp FluidVoice saved the result | Transcript and original filename; FluidVoice's history does not retain the source path |
 
-Every event has a stable `fluidvoice_id` from FluidVoice. Resolve `file_path` against `~/Library/Application Support/FluidVoice` (or `--fluidvoice-dir`); it is not a web link. Dictations and file transcriptions are point events because their saved timestamps are not capture start times. When known, `audio_duration` gives the media length in seconds.
+Every event has a stable `fluidvoice_id` from FluidVoice. Resolve `file_path` against `~/Library/Application Support/FluidVoice` (or `--fluidvoice-dir`); it is not a web link. `audio_duration`, when present, gives the media length in seconds.
+
+For future dictation durations, enable **Save Audio With History** in FluidVoice. The watcher uses the saved recording length, not transcription processing time. FluidVoice does not store exact capture times for these entries, so the interval is placed immediately before the save timestamp. Already-imported dictations with duration metadata update in place on the next import. File transcriptions remain point events at the time their results were saved.
 
 ## Source and retention
 

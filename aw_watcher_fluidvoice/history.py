@@ -75,12 +75,16 @@ def dictation(row: dict, root: Path) -> dict:
     }
     if row.get("appName"):
         data["app"] = row["appName"]
+    duration = 0
     if audio := row.get("audio"):
-        data["audio_duration"] = audio["durationMilliseconds"] / 1000
+        duration = max(0, audio["durationMilliseconds"]) / 1000
+        data["audio_duration"] = duration
         if path := audio_reference(root, audio["fileName"]):
             data["file_path"] = path
-    # FluidVoice saves after recognition/post-processing, not at capture start.
-    return event(apple_date(row["timestamp"]), 0, data)
+    # Approximate the recording interval by ending it at the saved timestamp.
+    # FluidVoice does not retain the actual capture start or end in this record.
+    start = apple_date(row["timestamp"]) - timedelta(seconds=duration)
+    return event(start, duration, data)
 
 
 def sqlite_history(path: Path) -> Iterator[dict]:
