@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aw-watcher-fluidvoice"
+version = "0.1.0"
+description = "Import macOS FluidVoice speech history into ActivityWatch"
+requires-python = ">=3.11"
+
+[project.scripts]
+aw-watcher-fluidvoice = "aw_watcher_fluidvoice.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["aw_watcher_fluidvoice*"]
